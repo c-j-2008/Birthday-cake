@@ -35,9 +35,9 @@ interface SpaceFloat {
     spin: number;
 }
 
-const STORAGE_KEY = 'giftUnlockTime';
-const UNLOCK_QUERY_KEY = 'unlock';
-const COUNTDOWN_DURATION = 7200000; // 2 hours
+const STORAGE_KEY = 'giftUnlockTime40s';
+const UNLOCK_QUERY_KEY = 'unlock40';
+const COUNTDOWN_DURATION = 40000;
 const REVEAL_DURATION = 4000;
 const LOADING_MESSAGE_INTERVAL = 4000;
 const CONFETTI_SOUND_URL = import.meta.env.VITE_CONFETTI_SOUND_URL || '';
@@ -394,12 +394,6 @@ export default function App() {
             confettiSoundRef.current.play().catch(err => console.warn('Confetti sound failed:', err));
         }
 
-        if (birthdaySongRef.current) {
-            birthdaySongRef.current.currentTime = 0;
-            birthdaySongRef.current.play().catch(err => console.warn('Audio play failed:', err));
-            activeAudioRef.current = birthdaySongRef.current;
-        }
-
         setScene('reveal');
         createConfetti(560, true);
         createFloatingHearts(48);
@@ -407,6 +401,11 @@ export default function App() {
         window.setTimeout(() => {
             setScene('countdown');
             startCountdown();
+            if (birthdaySongRef.current) {
+                birthdaySongRef.current.currentTime = 0;
+                birthdaySongRef.current.play().catch(err => console.warn('Audio play failed:', err));
+                activeAudioRef.current = birthdaySongRef.current;
+            }
         }, REVEAL_DURATION);
     };
 
