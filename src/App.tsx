@@ -541,6 +541,15 @@ export default function App() {
                     ))}
                 </div>
 
+                <div className="countdownGifDecor" aria-hidden="true">
+                    <figure className="countdownGifFrame countdownGifFrameLeft">
+                        <img src="/gifs/bear-kiss.gif" alt="" />
+                    </figure>
+                    <figure className="countdownGifFrame countdownGifFrameRight">
+                        <img src="/gifs/pink-bear-hearts.gif" alt="" />
+                    </figure>
+                </div>
+
                 <div className="glassContainer">
                     <h2 className="countdownTitle">💖 Happy Birthday My Moon Girl 💖</h2>
                     <p className="countdownIntro">A special gift has been prepared just for you.</p>
