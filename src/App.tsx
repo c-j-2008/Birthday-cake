@@ -555,6 +555,12 @@ export default function App() {
                 <div className="letterCard">
                     <h2 className="letterTitle" data-letter-reveal>💌 My Letter for You</h2>
                     <div className="letterContent" id="letterContent">
+                        <img
+                            className="letterSticker letterStickerCakeCat"
+                            src="/stickers/letter-cat-cake.png"
+                            alt=""
+                            aria-hidden="true"
+                        />
                         <p data-letter-reveal className="letterMoment letterGreeting">Dear My Moon Girl,</p>
                         <p data-letter-reveal className="letterMoment">
                             Today is your special day, and I wanted to take a moment to tell you
@@ -573,6 +579,12 @@ export default function App() {
                             Forever yours,<br />
                             Your Loving One ❤️
                         </p>
+                        <img
+                            className="letterSticker letterStickerFlowerCat"
+                            src="/stickers/letter-flower-cat.png"
+                            alt=""
+                            aria-hidden="true"
+                        />
                     </div>
                 </div>
             </section>

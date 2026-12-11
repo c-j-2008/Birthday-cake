@@ -739,6 +739,25 @@ main {
     word-wrap: break-word;
 }
 
+.letterSticker {
+    display: block;
+    height: auto;
+    object-fit: contain;
+    pointer-events: none;
+}
+
+.letterStickerCakeCat {
+    float: right;
+    width: clamp(76px, 16vw, 104px);
+    margin: 0 0 16px 18px;
+}
+
+.letterStickerFlowerCat {
+    clear: both;
+    width: clamp(82px, 17vw, 112px);
+    margin: 16px 0 0 auto;
+}
+
 .letterGreeting {
     color: #a83e70;
     font-weight: 600;
@@ -975,6 +994,15 @@ main {
     .letterContent {
         font-size: 15px;
         line-height: 1.7;
+    }
+
+    .letterStickerCakeCat {
+        width: min(78px, 24vw);
+        margin-left: 12px;
+    }
+
+    .letterStickerFlowerCat {
+        width: min(90px, 27vw);
     }
 
 }
