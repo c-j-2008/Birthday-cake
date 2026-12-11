@@ -471,40 +471,11 @@ export default function App() {
 
             <section id="cakeScene" className={`scene ${scene === 'cake' ? 'active' : ''}`}>
                 <div className="cakeWrapper">
-                    <div className="tier tier3">
-                        <div className="candleContainer">
-                            <div className="candle">
-                                <div className="flame"></div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div className="tier tier2">
-                        <div className="candleContainer">
-                            <div className="candle">
-                                <div className="flame"></div>
-                            </div>
-                            <div className="candle">
-                                <div className="flame"></div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div className="tier tier1">
-                        <div className="candleContainer">
-                            <div className="candle">
-                                <div className="flame"></div>
-                            </div>
-                            <div className="candle">
-                                <div className="flame"></div>
-                            </div>
-                            <div className="candle">
-                                <div className="flame"></div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div className="cakeBase"></div>
+                    <img
+                        className="cakeGif"
+                        src="/gifs/birthday-cake.gif"
+                        alt="Animated birthday cake with lit candles"
+                    />
                 </div>
 
                 <h1 className="heroTitle">Happy Birthday My Moon Girl 🌙</h1>

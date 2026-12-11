@@ -69,182 +69,25 @@ main {
 }
 
 .cakeWrapper {
-    transform-style: preserve-3d;
-    transform: perspective(1000px) rotateX(15deg) rotateY(-10deg);
-    filter: drop-shadow(0 40px 80px rgba(0, 0, 0, 0.25));
+    display: grid;
+    place-items: center;
+    width: min(480px, 88vw, 52dvh);
     animation: cakeFloatRotate 4s ease-in-out infinite;
+}
+
+.cakeGif {
+    display: block;
+    width: 100%;
+    height: auto;
+    mix-blend-mode: multiply;
 }
 
 @keyframes cakeFloatRotate {
     0%, 100% {
-        transform: perspective(1000px) rotateX(15deg) rotateY(-10deg) translateY(0);
+        transform: translateY(0) scale(1);
     }
     50% {
-        transform: perspective(1000px) rotateX(20deg) rotateY(5deg) translateY(-20px);
-    }
-}
-
-/* Cake Tiers - Enhanced 3D Look */
-
-.tier {
-    position: relative;
-    display: flex;
-    align-items: flex-start;
-    justify-content: center;
-    padding-top: 10px;
-    border-radius: 25px;
-    /* Simulate cylindrical vertical shading */
-    background: linear-gradient(to right, #e12771 0%, #ff3d8a 20%, #ff71b2 50%, #ff3d8a 80%, #e12771 100%);
-    box-shadow: 
-        inset 0 -8px 8px rgba(0, 0, 0, 0.15),
-        0 10px 20px rgba(212, 38, 107, 0.3);
-    margin: 0 auto;
-    border-bottom: 5px solid #b81b59;
-}
-
-/* Enhanced 3D 'Top' surface */
-.tier::before {
-    content: '';
-    position: absolute;
-    top: -5px;
-    left: 0;
-    width: 100%;
-    height: 25px; /* Deeper top for more perspective */
-    background: radial-gradient(circle at 50% 50%, #ffc2df 0%, #ff9ed1 100%);
-    border-radius: 50%; /* Perfect oval for the cylindrical top */
-    box-shadow: inset 0 -2px 5px rgba(0,0,0,0.1);
-    z-index: 0;
-}
-
-/* Tier 1 - Bottom (Largest) */
-.tier1 {
-    width: 240px;
-    height: 85px;
-    margin-bottom: -10px;
-    z-index: 3;
-}
-
-/* Tier 2 - Middle */
-.tier2 {
-    width: 180px;
-    height: 75px;
-    margin-bottom: -10px;
-    z-index: 2;
-}
-
-/* Tier 3 - Top (Smallest) */
-.tier3 {
-    width: 120px;
-    height: 65px;
-    margin-bottom: -10px;
-    z-index: 1;
-}
-
-/* Cake Base */
-.cakeBase {
-    width: 280px;
-    height: 40px;
-    background: linear-gradient(180deg, #f0f0f0 0%, #dcdcdc 100%);
-    border-radius: 50%;
-    margin: 0 auto;
-    box-shadow: 
-        inset -5px 5px 10px rgba(0, 0, 0, 0.05),
-        0 10px 20px rgba(0, 0, 0, 0.1);
-    margin-top: -12px;
-    z-index: 4;
-}
-
-/* ============================================
-   FLICKERING CANDLES - PROFESSIONAL
-   ============================================ */
-
-.candleContainer {
-    display: flex;
-    gap: 14px;
-    justify-content: center;
-    width: 100%;
-}
-
-.candle {
-    width: 7px;
-    height: 22px;
-    background: linear-gradient(to bottom, #fffacd 0%, #fff8dc 100%);
-    border-radius: 3px;
-    position: relative;
-    box-shadow: 0 0 10px rgba(255, 200, 0, 0.5);
-}
-
-/* Flame inside candle */
-.flame {
-    position: absolute;
-    bottom: 19px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 10px;
-    height: 16px;
-    background: linear-gradient(to top, #ff8800 0%, #ffaa00 30%, #ffdd00 60%, #ffff99 100%);
-    border-radius: 50% 50% 50% 40%;
-    filter: drop-shadow(0 0 8px #ffaa00) drop-shadow(0 0 4px #ff6600);
-    animation: flicker 0.35s infinite;
-    transition: opacity 0.5s ease-out, transform 0.5s ease-out;
-}
-
-/* Staggered flicker animations */
-.candle:nth-child(1) .flame {
-    animation: flicker 0.35s infinite 0s;
-}
-
-.candle:nth-child(2) .flame {
-    animation: flicker 0.35s infinite 0.12s;
-}
-
-.candle:nth-child(3) .flame {
-    animation: flicker 0.35s infinite 0.24s;
-}
-
-.candle:nth-child(4) .flame {
-    animation: flicker 0.35s infinite 0.18s;
-}
-
-.candle:nth-child(5) .flame {
-    animation: flicker 0.35s infinite 0.06s;
-}
-
-.candle:nth-child(6) .flame {
-    animation: flicker 0.35s infinite 0.30s;
-}
-
-/* Flickering animation - natural movement */
-@keyframes flicker {
-    0%, 100% {
-        opacity: 1;
-        transform: translateX(-50%) scaleY(1) scaleX(1);
-    }
-    25% {
-        opacity: 0.9;
-        transform: translateX(-50%) scaleY(0.95) scaleX(0.95);
-    }
-    50% {
-        opacity: 0.85;
-        transform: translateX(-50%) scaleY(0.88) scaleX(0.92);
-    }
-    75% {
-        opacity: 0.9;
-        transform: translateX(-50%) scaleY(0.93) scaleX(0.97);
-    }
-}
-
-/* Candle glow effect */
-.candle {
-    animation: candleGlow 1.8s ease-in-out infinite;
-}
-
-@keyframes candleGlow {
-    0%, 100% {
-        box-shadow: 0 0 10px rgba(255, 200, 0, 0.5), 0 0 20px rgba(255, 170, 0, 0.2);
-    }
-    50% {
-        box-shadow: 0 0 15px rgba(255, 221, 0, 0.7), 0 0 30px rgba(255, 170, 0, 0.3);
+        transform: translateY(-12px) scale(1.02);
     }
 }
 
@@ -1021,8 +864,7 @@ main {
     }
 
     .cakeWrapper {
-        transform: perspective(800px) rotateX(15deg) rotateZ(-5deg) scale(0.78);
-        transform-origin: center;
+        width: min(420px, 88vw, 52dvh);
     }
 
     .heroTitle {
@@ -1078,20 +920,6 @@ main {
         font-size: 14px;
     }
 
-    .candleContainer {
-        gap: 10px;
-    }
-
-    .candle {
-        width: 6px;
-        height: 18px;
-    }
-
-    .flame {
-        width: 8px;
-        height: 13px;
-        bottom: 16px;
-    }
 }
 
 @media (max-width: 980px) {
@@ -1140,8 +968,7 @@ main {
     }
 
     .cakeWrapper {
-        transform: perspective(800px) rotateX(15deg) rotateZ(-5deg) scale(0.62);
-        margin-block: -34px -22px;
+        width: min(340px, 86vw, 52dvh);
     }
 
     .heroTitle {
@@ -1195,23 +1022,13 @@ main {
         line-height: 1.7;
     }
 
-    .candleContainer {
-        gap: 8px;
-    }
-
-    .candle {
-        width: 5px;
-        height: 16px;
-    }
-
-    .flame {
-        width: 7px;
-        height: 11px;
-        bottom: 14px;
-    }
 }
 
 @media (prefers-reduced-motion: reduce) {
+    .cakeWrapper {
+        animation: none;
+    }
+
     .letterCard {
         scroll-behavior: auto;
     }
