@@ -514,10 +514,10 @@ export default function App() {
 
                 <div className="countdownGifDecor" aria-hidden="true">
                     <figure className="countdownGifFrame countdownGifFrameLeft">
-                        <img src="/gifs/bear-kiss.gif" alt="" />
+                        <img src="/gifs/countdown-kissy-bear.gif" alt="" />
                     </figure>
                     <figure className="countdownGifFrame countdownGifFrameRight">
-                        <img src="/gifs/pink-bear-hearts.gif" alt="" />
+                        <img src="/gifs/countdown-bear-roses.gif" alt="" />
                     </figure>
                 </div>
 
