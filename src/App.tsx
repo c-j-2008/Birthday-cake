@@ -406,6 +406,35 @@ export default function App() {
     }, [scene, timeRemainingMs <= 60000]);
 
     useEffect(() => {
+        if (scene !== 'letter') return;
+
+        const card = document.querySelector<HTMLElement>('.letterCard');
+        if (!card) return;
+
+        const moments = card.querySelectorAll<HTMLElement>('[data-letter-reveal]');
+        if (!('IntersectionObserver' in window)) return;
+
+        card.classList.add('has-scroll-reveal');
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                entry.target.classList.toggle('is-visible', entry.isIntersecting);
+            });
+        }, {
+            root: card,
+            threshold: 0.16,
+            rootMargin: '0px 0px -6% 0px',
+        });
+
+        moments.forEach(moment => observer.observe(moment));
+
+        return () => {
+            observer.disconnect();
+            card.classList.remove('has-scroll-reveal');
+            moments.forEach(moment => moment.classList.remove('is-visible'));
+        };
+    }, [scene]);
+
+    useEffect(() => {
         const pauseAudio = () => {
             const audio = activeAudioRef.current;
             shouldResumeAudioRef.current = Boolean(audio && !audio.paused);
@@ -539,23 +568,24 @@ export default function App() {
 
             <section id="letterScene" className={`scene ${scene === 'letter' ? 'active' : ''}`}>
                 <div className="letterCard">
-                    <h2 className="letterTitle">💌 My Letter for You</h2>
+                    <h2 className="letterTitle" data-letter-reveal>💌 My Letter for You</h2>
                     <div className="letterContent" id="letterContent">
-                        <p>
-                            Dear My Moon Girl,
-                            <br /><br />
+                        <p data-letter-reveal className="letterMoment letterGreeting">Dear My Moon Girl,</p>
+                        <p data-letter-reveal className="letterMoment">
                             Today is your special day, and I wanted to take a moment to tell you
                             how much you mean to me. Your light brightens every day of my life,
                             just like the moon lights up the night sky.
-                            <br /><br />
+                        </p>
+                        <p data-letter-reveal className="letterMoment">
                             Every moment with you is a treasure, and I'm grateful for all the
                             memories we've created together. Today, I celebrate you-your kindness,
                             your beauty, and the incredible person you are.
-                            <br /><br />
+                        </p>
+                        <p data-letter-reveal className="letterMoment">
                             Happy Birthday to the most wonderful person I know.
-                            <br /><br />
-                            Forever yours,
-                            <br />
+                        </p>
+                        <p data-letter-reveal className="letterMoment letterSignoff">
+                            Forever yours,<br />
                             Your Loving One ❤️
                         </p>
                     </div>
