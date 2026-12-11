@@ -72,7 +72,7 @@ main {
     display: grid;
     place-items: center;
     width: min(480px, 88vw, 52dvh);
-    animation: cakeFloatRotate 4s ease-in-out infinite;
+    animation: none;
 }
 
 .cakeGif {
@@ -80,15 +80,6 @@ main {
     width: 100%;
     height: auto;
     mix-blend-mode: multiply;
-}
-
-@keyframes cakeFloatRotate {
-    0%, 100% {
-        transform: translateY(0) scale(1);
-    }
-    50% {
-        transform: translateY(-12px) scale(1.02);
-    }
 }
 
 /* ============================================
@@ -135,8 +126,9 @@ main {
 
 .resetBtn {
     position: fixed;
-    bottom: 15px;
-    right: 15px;
+    bottom: max(15px, env(safe-area-inset-bottom));
+    left: max(15px, env(safe-area-inset-left));
+    right: auto;
     width: 50px;
     height: 50px;
     border-radius: 50%;
@@ -235,6 +227,14 @@ main {
     -webkit-backdrop-filter: blur(14px) saturate(1.25);
     backdrop-filter: blur(14px) saturate(1.25);
     animation: countdownGifBob 6s ease-in-out infinite;
+}
+
+.countdownCakeGif {
+    display: block;
+    width: clamp(96px, 18vw, 132px);
+    height: auto;
+    margin: -4px auto 0;
+    mix-blend-mode: multiply;
 }
 
 .countdownGifFrame img {
@@ -885,8 +885,8 @@ main {
     }
 
     .timerStage {
-        width: min(260px, 76vw);
-        height: min(260px, 76vw);
+        width: min(240px, 70vw);
+        height: min(240px, 70vw);
         margin-block: 6px;
     }
 
@@ -929,7 +929,7 @@ main {
 
     .countdownGifFrame {
         top: auto;
-        width: clamp(68px, 16vw, 108px);
+        width: clamp(96px, 22vw, 138px);
         padding: 4px;
         border-radius: 18px;
         z-index: 13;
@@ -987,8 +987,8 @@ main {
     }
 
     .timerStage {
-        width: min(230px, 72vw);
-        height: min(230px, 72vw);
+        width: min(220px, 68vw);
+        height: min(220px, 68vw);
     }
 
     .countdownGlow1,
@@ -1024,11 +1024,15 @@ main {
 
 }
 
-@media (prefers-reduced-motion: reduce) {
-    .cakeWrapper {
-        animation: none;
+@media (max-height: 620px) {
+    .glassContainer {
+        max-height: calc(100dvh - 36px);
+        overflow-y: auto;
+        overscroll-behavior: contain;
     }
+}
 
+@media (prefers-reduced-motion: reduce) {
     .letterCard {
         scroll-behavior: auto;
     }

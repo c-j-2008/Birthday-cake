@@ -530,6 +530,11 @@ export default function App() {
                         <div className="timerOrbit timerOrbitInner"></div>
                         <div id="countdownTimer">{timeLeft}</div>
                     </div>
+                    <img
+                        className="countdownCakeGif"
+                        src="/gifs/penguin-birthday.gif"
+                        alt="Birthday penguin lying beside a cake"
+                    />
                     <p key={loadingMessageKey} className="loadingMessage" aria-live="polite">
                         {loadingMessage}
                     </p>
