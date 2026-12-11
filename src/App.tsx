@@ -545,7 +545,7 @@ export default function App() {
             <section id="giftScene" className={`scene ${scene === 'gift' ? 'active' : ''}`}>
                 <div className="giftContainer">
                     <button className="box" id="giftBox" onClick={handleGiftClick} aria-label="Open your letter">
-                        🎁
+                        <img src="/gifs/envelope.webp" alt="" />
                     </button>
                     <p className="tapText">Tap to open your letter</p>
                 </div>
