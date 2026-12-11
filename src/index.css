@@ -189,17 +189,6 @@ main {
     transition: opacity 0.5s ease-out, transform 0.5s ease-out;
 }
 
-.cakeWrapper.blown .flame {
-    opacity: 0;
-    transform: translateX(-50%) translateY(-20px) scale(0);
-    pointer-events: none;
-}
-
-.cakeWrapper.blown .candle {
-    animation: none;
-    box-shadow: none;
-}
-
 /* Staggered flicker animations */
 .candle:nth-child(1) .flame {
     animation: flicker 0.35s infinite 0s;
@@ -286,39 +275,6 @@ main {
     cursor: pointer;
     box-shadow: 0 12px 30px rgba(255, 79, 163, 0.35);
     transition: all 0.3s ease;
-}
-
-.micPanel {
-    width: min(86vw, 320px);
-    display: grid;
-    gap: 14px;
-    justify-items: center;
-    text-align: center;
-}
-
-.micText,
-.wishText {
-    color: #d94f8f;
-    font-size: clamp(19px, 5vw, 28px);
-    font-weight: 800;
-    text-align: center;
-    animation: pulse 1.3s ease-in-out infinite;
-}
-
-.micMeter {
-    width: min(70vw, 240px);
-    height: 10px;
-    overflow: hidden;
-    border-radius: 999px;
-    background: rgba(255, 210, 230, 0.92);
-    box-shadow: inset 0 1px 4px rgba(217, 79, 143, 0.14);
-}
-
-.micMeterFill {
-    height: 100%;
-    border-radius: inherit;
-    background: linear-gradient(90deg, #ff8fbd, #d94f8f);
-    transition: width 80ms linear;
 }
 
 .btn:hover {

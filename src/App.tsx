@@ -35,17 +35,13 @@ interface SpaceFloat {
     spin: number;
 }
 
-const STORAGE_KEY = 'giftUnlockTime40s';
-const UNLOCK_QUERY_KEY = 'unlock40';
-const COUNTDOWN_DURATION = 40000;
+const STORAGE_KEY = 'giftUnlockTime60s';
+const UNLOCK_QUERY_KEY = 'unlock60';
+const COUNTDOWN_DURATION = 60000;
 const REVEAL_DURATION = 4000;
 const LOADING_MESSAGE_INTERVAL = 4000;
 const CONFETTI_SOUND_URL = import.meta.env.VITE_CONFETTI_SOUND_URL || '';
 const SHARED_UNLOCK_TIME = Number(import.meta.env.VITE_SHARED_UNLOCK_TIME || 0);
-const BLOW_RMS_THRESHOLD = 0.018;
-const BLOW_FREQUENCY_THRESHOLD = 7;
-const BLOW_FRAMES_REQUIRED = 2;
-
 const LOADING_MESSAGES = [
     '🌙 Moon Girl detected...',
     '💖 Wrapping something special...',
@@ -70,7 +66,7 @@ const LOADING_MESSAGES = [
 ];
 
 const LAST_MINUTE_MESSAGES = [
-    '⏳ Less than a minute remains...',
+    '⏳ One minute remains...',
     '💖 The gift is almost yours...',
     '🎁 Get ready...',
     '💌 The surprise awaits...',
@@ -78,15 +74,12 @@ const LAST_MINUTE_MESSAGES = [
 
 export default function App() {
     const [scene, setScene] = useState<Scene>('cake');
-    const [timeLeft, setTimeLeft] = useState('02:00:00');
+    const [timeLeft, setTimeLeft] = useState('00:01:00');
     const [timeRemainingMs, setTimeRemainingMs] = useState(COUNTDOWN_DURATION);
     const [loadingMessage, setLoadingMessage] = useState(LOADING_MESSAGES[0]);
     const [loadingMessageKey, setLoadingMessageKey] = useState(0);
     const [hearts, setHearts] = useState<{ id: number; left: number; tx: number; size: number; delay: number }[]>([]);
     const [spaceFloats, setSpaceFloats] = useState<SpaceFloat[]>([]);
-    const [isBlown, setIsBlown] = useState(false);
-    const [isMicActive, setIsMicActive] = useState(false);
-    const [volume, setVolume] = useState(0);
 
     const canvasRef = useRef<HTMLCanvasElement>(null);
     const birthdaySongRef = useRef<HTMLAudioElement>(null);
@@ -97,96 +90,10 @@ export default function App() {
     const spaceFloatsRef = useRef<SpaceFloat[]>([]);
     const animationFrameRef = useRef<number>(0);
     const spaceFrameRef = useRef<number>(0);
-    const micFrameRef = useRef<number>(0);
     const countdownIntervalRef = useRef<number>(0);
     const endTimeRef = useRef<number | null>(null);
-    const audioContextRef = useRef<AudioContext | null>(null);
-    const analyzerRef = useRef<AnalyserNode | null>(null);
-    const micStreamRef = useRef<MediaStream | null>(null);
-    const blowFrameCountRef = useRef(0);
     const activeAudioRef = useRef<HTMLAudioElement | null>(null);
     const shouldResumeAudioRef = useRef(false);
-
-    const stopMic = () => {
-        cancelAnimationFrame(micFrameRef.current);
-        micStreamRef.current?.getTracks().forEach(track => track.stop());
-        micStreamRef.current = null;
-        audioContextRef.current?.close().catch(() => undefined);
-        audioContextRef.current = null;
-        analyzerRef.current = null;
-    };
-
-    const handleBlow = () => {
-        setIsBlown(true);
-        setIsMicActive(false);
-        blowFrameCountRef.current = 0;
-        stopMic();
-
-        window.setTimeout(() => {
-            handleCelebrate();
-        }, 700);
-    };
-
-    const detectBlow = () => {
-        if (!analyzerRef.current || isBlown) return;
-
-        const frequencyData = new Uint8Array(analyzerRef.current.frequencyBinCount);
-        const timeData = new Uint8Array(analyzerRef.current.fftSize);
-        analyzerRef.current.getByteFrequencyData(frequencyData);
-        analyzerRef.current.getByteTimeDomainData(timeData);
-
-        const average = frequencyData.reduce((total, value) => total + value, 0) / frequencyData.length;
-        const squareAverage = timeData.reduce((total, value) => {
-            const normalized = (value - 128) / 128;
-            return total + normalized * normalized;
-        }, 0) / timeData.length;
-        const rms = Math.sqrt(squareAverage);
-
-        setVolume(Math.min(100, Math.max(average * 5, rms * 260)));
-
-        if (average > BLOW_FREQUENCY_THRESHOLD || rms > BLOW_RMS_THRESHOLD) {
-            blowFrameCountRef.current += 1;
-        } else {
-            blowFrameCountRef.current = 0;
-        }
-
-        if (blowFrameCountRef.current >= BLOW_FRAMES_REQUIRED) {
-            handleBlow();
-            return;
-        }
-
-        micFrameRef.current = requestAnimationFrame(detectBlow);
-    };
-
-    const startMic = async () => {
-        try {
-            const stream = await navigator.mediaDevices.getUserMedia({
-                audio: {
-                    echoCancellation: false,
-                    noiseSuppression: false,
-                    autoGainControl: true,
-                },
-            });
-            micStreamRef.current = stream;
-
-            const AudioContextClass = window.AudioContext || (window as any).webkitAudioContext;
-            const audioContext = new AudioContextClass();
-            const analyzer = audioContext.createAnalyser();
-            analyzer.fftSize = 512;
-            analyzer.smoothingTimeConstant = 0.35;
-
-            audioContext.createMediaStreamSource(stream).connect(analyzer);
-            audioContextRef.current = audioContext;
-            analyzerRef.current = analyzer;
-
-            setIsMicActive(true);
-            blowFrameCountRef.current = 0;
-            micFrameRef.current = requestAnimationFrame(detectBlow);
-        } catch (err) {
-            console.error('Microphone access denied:', err);
-            alert('Microphone access is required to blow out the candles!');
-        }
-    };
 
     const createConfetti = (count = 200, fillScreen = false) => {
         const canvas = canvasRef.current;
@@ -464,7 +371,6 @@ export default function App() {
             window.removeEventListener('resize', handleResize);
             cancelAnimationFrame(animationFrameRef.current);
             cancelAnimationFrame(spaceFrameRef.current);
-            stopMic();
             window.clearInterval(countdownIntervalRef.current);
         };
     }, []);
@@ -535,7 +441,7 @@ export default function App() {
             <canvas id="confettiCanvas" ref={canvasRef}></canvas>
 
             <section id="cakeScene" className={`scene ${scene === 'cake' ? 'active' : ''}`}>
-                <div className={`cakeWrapper ${isBlown ? 'blown' : ''}`}>
+                <div className="cakeWrapper">
                     <div className="tier tier3">
                         <div className="candleContainer">
                             <div className="candle">
@@ -574,20 +480,9 @@ export default function App() {
 
                 <h1 className="heroTitle">Happy Birthday My Moon Girl 🌙</h1>
 
-                {!isMicActive && !isBlown ? (
-                    <button id="activateMicBtn" className="btn" onClick={startMic}>
-                        🎤 Click to Blow!
-                    </button>
-                ) : isMicActive ? (
-                    <div className="micPanel">
-                        <div className="micText">Now blow gently into the mic! 🌬️</div>
-                        <div className="micMeter">
-                            <div className="micMeterFill" style={{ width: `${Math.min(volume, 100)}%` }} />
-                        </div>
-                    </div>
-                ) : (
-                    <div className="wishText">Make a Wish! ✨</div>
-                )}
+                <button id="celebrateBtn" className="btn" onClick={handleCelebrate}>
+                    Press to celebrate 🎉
+                </button>
             </section>
 
             <section id="revealScene" className={`scene ${scene === 'reveal' ? 'active' : ''}`}>
