@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Sour+Gummy:wght@100..900&family=Inter:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sacramento&family=Sour+Gummy:wght@100..900&display=swap');
 @import "tailwindcss";
 
 * {
@@ -88,18 +88,23 @@ main {
 
 .heroTitle {
     width: min(92vw, 720px);
-    font-size: clamp(28px, 6vw, 48px);
+    font-family: 'Sacramento', cursive;
+    font-size: clamp(48px, 7vw, 68px);
     color: #d94f8f;
-    font-weight: 600;
+    font-weight: 400;
     letter-spacing: 0;
     text-align: center;
-    line-height: 1.1;
+    line-height: 0.92;
     text-shadow: 0 4px 12px rgba(217, 79, 143, 0.16);
+}
+
+.heroTitle span {
+    display: block;
 }
 
 .btn {
     min-height: 52px;
-    padding: 16px 40px;
+    padding: 12px 36px;
     border-radius: 50px;
     border: none;
     background: linear-gradient(135deg, #ff4fa3 0%, #ff8cc8 100%);
@@ -858,7 +863,7 @@ main {
     }
 
     .heroTitle {
-        font-size: clamp(25px, 8vw, 34px);
+        font-size: clamp(42px, 13vw, 60px);
         max-width: 340px;
     }
 
@@ -946,7 +951,7 @@ main {
     }
 
     .heroTitle {
-        font-size: clamp(22px, 8vw, 30px);
+        font-size: clamp(40px, 12vw, 52px);
     }
 
     .revealText {

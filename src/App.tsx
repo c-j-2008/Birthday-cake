@@ -40,7 +40,7 @@ const UNLOCK_QUERY_KEY = 'unlock60';
 const COUNTDOWN_DURATION = 60000;
 const REVEAL_DURATION = 4000;
 const LOADING_MESSAGE_INTERVAL = 4000;
-const CONFETTI_SOUND_URL = import.meta.env.VITE_CONFETTI_SOUND_URL || '';
+const CONFETTI_SOUND_URL = '/audio/confetti.mp3';
 const SHARED_UNLOCK_TIME = Number(import.meta.env.VITE_SHARED_UNLOCK_TIME || 0);
 const LOADING_MESSAGES = [
     '🌙 Moon Girl detected...',
@@ -94,7 +94,6 @@ export default function App() {
     const endTimeRef = useRef<number | null>(null);
     const activeAudioRef = useRef<HTMLAudioElement | null>(null);
     const shouldResumeAudioRef = useRef(false);
-    const confettiSoundStartedByPointerRef = useRef(false);
 
     const createConfetti = (count = 200, fillScreen = false) => {
         const canvas = canvasRef.current;
@@ -306,10 +305,7 @@ export default function App() {
     };
 
     const handleCelebrate = () => {
-        if (!confettiSoundStartedByPointerRef.current) {
-            playConfettiSound();
-        }
-        confettiSoundStartedByPointerRef.current = false;
+        playConfettiSound();
 
         setScene('reveal');
         createConfetti(560, true);
@@ -488,19 +484,12 @@ export default function App() {
                     />
                 </div>
 
-                <h1 className="heroTitle">Happy Birthday My Moon Girl 🌙</h1>
+                <h1 className="heroTitle">
+                    <span>Happy Birthday</span>
+                    <span>My Moon Girl 🌙</span>
+                </h1>
 
-                <button
-                    id="celebrateBtn"
-                    className="btn"
-                    onPointerUp={() => {
-                        confettiSoundStartedByPointerRef.current = playConfettiSound();
-                    }}
-                    onPointerCancel={() => {
-                        confettiSoundStartedByPointerRef.current = false;
-                    }}
-                    onClick={handleCelebrate}
-                >
+                <button id="celebrateBtn" className="btn" onClick={handleCelebrate}>
                     Press to celebrate 🎉
                 </button>
             </section>
