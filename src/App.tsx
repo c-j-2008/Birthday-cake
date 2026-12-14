@@ -94,6 +94,7 @@ export default function App() {
     const endTimeRef = useRef<number | null>(null);
     const activeAudioRef = useRef<HTMLAudioElement | null>(null);
     const shouldResumeAudioRef = useRef(false);
+    const confettiSoundStartedByPointerRef = useRef(false);
 
     const createConfetti = (count = 200, fillScreen = false) => {
         const canvas = canvasRef.current;
@@ -295,11 +296,20 @@ export default function App() {
         countdownIntervalRef.current = window.setInterval(updateCountdown, 1000);
     };
 
+    const playConfettiSound = () => {
+        const sound = confettiSoundRef.current;
+        if (!sound || !CONFETTI_SOUND_URL) return false;
+
+        sound.currentTime = 0;
+        sound.play().catch(err => console.warn('Confetti sound failed:', err));
+        return true;
+    };
+
     const handleCelebrate = () => {
-        if (confettiSoundRef.current && CONFETTI_SOUND_URL) {
-            confettiSoundRef.current.currentTime = 0;
-            confettiSoundRef.current.play().catch(err => console.warn('Confetti sound failed:', err));
+        if (!confettiSoundStartedByPointerRef.current) {
+            playConfettiSound();
         }
+        confettiSoundStartedByPointerRef.current = false;
 
         setScene('reveal');
         createConfetti(560, true);
@@ -480,7 +490,17 @@ export default function App() {
 
                 <h1 className="heroTitle">Happy Birthday My Moon Girl 🌙</h1>
 
-                <button id="celebrateBtn" className="btn" onClick={handleCelebrate}>
+                <button
+                    id="celebrateBtn"
+                    className="btn"
+                    onPointerUp={() => {
+                        confettiSoundStartedByPointerRef.current = playConfettiSound();
+                    }}
+                    onPointerCancel={() => {
+                        confettiSoundStartedByPointerRef.current = false;
+                    }}
+                    onClick={handleCelebrate}
+                >
                     Press to celebrate 🎉
                 </button>
             </section>
